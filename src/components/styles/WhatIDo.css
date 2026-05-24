@@ -1,0 +1,321 @@
+/* ═══════════════════════════════════════════════
+   WHAT I DO — 3-card redesign
+   ═══════════════════════════════════════════════ */
+
+.whatIDO {
+  width: var(--cWidth);
+  max-width: var(--cMaxWidth);
+  margin: 0 auto;
+  padding: 80px 0 100px;
+}
+
+/* ─── Section header ─── */
+.what-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 52px;
+}
+
+.what-header-left { flex-shrink: 0; }
+
+.what-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 10px;
+}
+
+.what-header h2 {
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 0.9;
+  color: var(--textPrimary);
+  margin: 0;
+}
+
+.hat-h2 {
+  font-style: italic;
+  color: var(--textMuted);
+  font-weight: 300;
+}
+
+.do-h2 { color: var(--accentColor); }
+
+.what-tagline {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--textMuted);
+  max-width: 400px;
+  margin: 0;
+}
+
+/* ─── Cards grid ─── */
+.what-cards {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ─── Single card ─── */
+.what-card {
+  background: var(--surfaceColor);
+  border: 1px solid var(--borderColor);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.what-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.18);
+}
+
+/* Featured DE card */
+.what-card-featured {
+  border-left: 3px solid var(--accentColor);
+  background: linear-gradient(
+    145deg,
+    rgba(79, 70, 229, 0.035) 0%,
+    var(--surfaceColor) 60%
+  );
+  box-shadow: -4px 0 30px rgba(79, 70, 229, 0.08), 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.what-card-featured:hover {
+  box-shadow: -4px 0 40px rgba(79, 70, 229, 0.14), 0 24px 60px rgba(79, 70, 229, 0.1);
+}
+
+/* ─── Corner brackets ─── */
+.what-corner-tl,
+.what-corner-tr,
+.what-corner-bl,
+.what-corner-br {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accentColor);
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+}
+
+.what-corner-tl { top: 8px;  left: 8px;  border-right: none; border-bottom: none; }
+.what-corner-tr { top: 8px;  right: 8px; border-left: none;  border-bottom: none; }
+.what-corner-bl { bottom: 8px; left: 8px;  border-right: none; border-top: none; }
+.what-corner-br { bottom: 8px; right: 8px; border-left: none;  border-top: none; }
+
+.what-card:hover .what-corner-tl,
+.what-card:hover .what-corner-tr,
+.what-card:hover .what-corner-bl,
+.what-card:hover .what-corner-br { opacity: 0.7; }
+
+/* ─── Card icon ─── */
+.what-card-icon-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+}
+
+.what-card-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: rgba(79, 70, 229, 0.08);
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.what-card-icon-accent {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(255, 54, 33, 0.1);
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--borderColor);
+}
+
+/* ─── Title row ─── */
+.what-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.what-card-title-row h3 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--textPrimary);
+  margin: 0;
+}
+
+.what-card-featured .what-card-title-row h3 { font-size: 24px; }
+
+.what-de-badge {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 30px;
+  background: var(--accentColor);
+  color: #fff;
+  animation: deBadgePulse 3s ease-in-out infinite;
+}
+
+@keyframes deBadgePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+  50%       { opacity: 0.88; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0); }
+}
+
+/* ─── Description ─── */
+.what-card-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--textMuted);
+  margin: 0 0 20px;
+}
+
+/* ─── Pipeline flow (DE card) ─── */
+.what-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: rgba(79, 70, 229, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(79, 70, 229, 0.12);
+  overflow-x: auto;
+}
+
+.what-pipeline-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.what-pipeline-step {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  padding: 4px 10px;
+  background: rgba(79, 70, 229, 0.1);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.what-pipeline-arrow {
+  font-size: 12px;
+  color: var(--accentColor);
+  opacity: 0.45;
+  padding: 0 6px;
+}
+
+/* ─── Project preview image ─── */
+.what-card-preview {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid var(--borderColor);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  line-height: 0;
+}
+
+.what-card-preview-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.what-card:hover .what-card-preview-img { transform: scale(1.04); }
+
+/* ─── Tool tags ─── */
+.what-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.what-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: var(--surfaceLight);
+  border: 1px solid var(--borderLight);
+  color: var(--textMuted);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.what-card:hover .what-card-tag {
+  background: rgba(79, 70, 229, 0.06);
+  color: var(--accentColor);
+  border-color: rgba(79, 70, 229, 0.22);
+}
+
+.what-card-featured .what-card-tag {
+  background: rgba(79, 70, 229, 0.07);
+  color: var(--accentColor);
+  border-color: rgba(79, 70, 229, 0.2);
+}
+
+.what-tag-img {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════ */
+@media only screen and (max-width: 1300px) {
+  .what-cards { grid-template-columns: 1.4fr 1fr; }
+  .what-cards .what-card:last-child { grid-column: 1 / -1; }
+}
+
+@media only screen and (max-width: 1100px) {
+  .what-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .what-tagline { max-width: 100%; }
+}
+
+@media only screen and (max-width: 768px) {
+  .what-cards { grid-template-columns: 1fr; }
+  .what-cards .what-card:last-child { grid-column: auto; }
+  .whatIDO { padding: 60px 0 80px; }
+}
+
+@media only screen and (min-width: 1950px) {
+  .what-header h2 { font-size: 80px; }
+  .what-card-featured .what-card-title-row h3 { font-size: 28px; }
+}

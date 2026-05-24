@@ -1,0 +1,12 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="100" fill="#00add8" fill-opacity="0.12"/>
+  <rect width="200" height="200" rx="100" fill="none" stroke="#00add8" stroke-width="2" stroke-opacity="0.4"/>
+  <!-- Delta triangle symbol -->
+  <polygon points="100,34 168,150 32,150" fill="none" stroke="#00add8" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="100,60 148,138 52,138" fill="rgba(0,173,216,0.18)"/>
+  <!-- Inner accent line -->
+  <line x1="100" y1="88" x2="100" y2="138" stroke="#00add8" stroke-width="2.5" stroke-opacity="0.5"/>
+  <line x1="74" y1="138" x2="126" y2="138" stroke="#00add8" stroke-width="2.5" stroke-opacity="0.35"/>
+  <!-- Label -->
+  <text x="100" y="172" fill="#00add8" font-size="14" font-family="Inter,sans-serif" text-anchor="middle" font-weight="700" opacity="0.8">Delta Lake</text>
+</svg>

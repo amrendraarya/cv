@@ -1,0 +1,168 @@
+<svg width="440" height="280" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0c0a"/>
+      <stop offset="100%" stop-color="#0c100c"/>
+    </linearGradient>
+    <linearGradient id="sp-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E87500"/>
+      <stop offset="100%" stop-color="#64ffda"/>
+    </linearGradient>
+    <linearGradient id="sp-node" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E87500" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#E87500" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="sp-glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="440" height="280" fill="url(#sp-bg)"/>
+
+  <!-- Grid -->
+  <g opacity="0.04" stroke="#E87500" stroke-width="0.5">
+    <line x1="0" y1="56" x2="440" y2="56"/>
+    <line x1="0" y1="112" x2="440" y2="112"/>
+    <line x1="0" y1="168" x2="440" y2="168"/>
+    <line x1="0" y1="224" x2="440" y2="224"/>
+    <line x1="88" y1="0" x2="88" y2="280"/>
+    <line x1="176" y1="0" x2="176" y2="280"/>
+    <line x1="264" y1="0" x2="264" y2="280"/>
+    <line x1="352" y1="0" x2="352" y2="280"/>
+  </g>
+
+  <!-- Top accent -->
+  <rect x="0" y="0" width="440" height="2" fill="url(#sp-accent)" opacity="0.85"/>
+
+  <!-- Title -->
+  <rect x="20" y="14" width="186" height="18" rx="3" fill="rgba(232,117,0,0.06)" stroke="rgba(232,117,0,0.25)" stroke-width="0.8"/>
+  <text x="28" y="26.5" fill="#E87500" font-size="9" font-family="Inter,monospace" opacity="0.85" letter-spacing="0.5">SPARK PIPELINE OPTIMIZER</text>
+
+  <!-- Spark bolt icon -->
+  <path d="M415,15 L408,25 L414,25 L407,36 L421,23 L415,23 Z" fill="#E87500" opacity="0.8"/>
+
+  <!-- Pipeline flow diagram -->
+  <!-- Stage 1: Raw Ingestion -->
+  <g transform="translate(18,55)">
+    <rect x="0" y="0" width="76" height="54" rx="5" fill="url(#sp-node)" stroke="rgba(232,117,0,0.4)" stroke-width="1"/>
+    <text x="38" y="18" fill="#E87500" font-size="7.5" font-family="Inter,sans-serif" text-anchor="middle" font-weight="600" opacity="0.9">INGEST</text>
+    <line x1="8" y1="24" x2="68" y2="24" stroke="rgba(232,117,0,0.2)" stroke-width="0.5"/>
+    <text x="38" y="35" fill="#e8e6f0" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.5">ADLS</text>
+    <text x="38" y="46" fill="#e8e6f0" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.5">Gen2</text>
+    <!-- Volume indicator -->
+    <rect x="8" y="50" width="60" height="3" rx="1.5" fill="rgba(232,117,0,0.15)"/>
+    <rect x="8" y="50" width="50" height="3" rx="1.5" fill="rgba(232,117,0,0.5)"/>
+  </g>
+
+  <!-- Arrow 1 -->
+  <g filter="url(#sp-glow)">
+    <line x1="96" y1="82" x2="126" y2="82" stroke="#E87500" stroke-width="1.5" opacity="0.7"/>
+    <polygon points="126,78 134,82 126,86" fill="#E87500" opacity="0.7"/>
+    <text x="111" y="76" fill="#E87500" font-size="6.5" font-family="monospace" text-anchor="middle" opacity="0.5">~30GB</text>
+  </g>
+
+  <!-- Stage 2: Spark Processing -->
+  <g transform="translate(136,42)">
+    <rect x="0" y="0" width="86" height="80" rx="5" fill="rgba(232,117,0,0.1)" stroke="#E87500" stroke-width="1.2" opacity="0.8"/>
+    <!-- Spark label -->
+    <text x="43" y="18" fill="#E87500" font-size="8.5" font-family="Inter,sans-serif" text-anchor="middle" font-weight="700" opacity="0.95">PySpark</text>
+    <line x1="8" y1="24" x2="78" y2="24" stroke="rgba(232,117,0,0.25)" stroke-width="0.8"/>
+    <!-- Lightning bolt mini -->
+    <path d="M26,32 L22,44 L28,44 L24,58 L38,40 L32,40 Z" fill="#E87500" opacity="0.6"/>
+    <!-- Performance bars -->
+    <rect x="44" y="33" width="30" height="6" rx="2" fill="rgba(232,117,0,0.15)"/>
+    <rect x="44" y="33" width="24" height="6" rx="2" fill="rgba(232,117,0,0.55)"/>
+    <rect x="44" y="43" width="30" height="6" rx="2" fill="rgba(232,117,0,0.15)"/>
+    <rect x="44" y="43" width="28" height="6" rx="2" fill="rgba(232,117,0,0.45)"/>
+    <rect x="44" y="53" width="30" height="6" rx="2" fill="rgba(232,117,0,0.15)"/>
+    <rect x="44" y="53" width="30" height="6" rx="2" fill="rgba(232,117,0,0.35)"/>
+    <text x="43" y="74" fill="#64ffda" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.6">Checkpointing ✓</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <g filter="url(#sp-glow)">
+    <line x1="224" y1="82" x2="254" y2="82" stroke="#64ffda" stroke-width="1.5" opacity="0.7"/>
+    <polygon points="254,78 262,82 254,86" fill="#64ffda" opacity="0.7"/>
+  </g>
+
+  <!-- Stage 3: Delta Lake -->
+  <g transform="translate(264,55)">
+    <rect x="0" y="0" width="76" height="54" rx="5" fill="rgba(100,255,218,0.06)" stroke="rgba(100,255,218,0.35)" stroke-width="1"/>
+    <text x="38" y="18" fill="#64ffda" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="600">Delta</text>
+    <text x="38" y="29" fill="#64ffda" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="600" opacity="0.8">Lake</text>
+    <!-- Delta triangle -->
+    <polygon points="38,33 28,48 48,48" fill="none" stroke="#64ffda" stroke-width="1" opacity="0.5"/>
+    <polygon points="38,37 32,47 44,47" fill="rgba(100,255,218,0.2)" stroke="#64ffda" stroke-width="0.5" opacity="0.6"/>
+  </g>
+
+  <!-- Arrow 3 -->
+  <g filter="url(#sp-glow)">
+    <line x1="342" y1="82" x2="372" y2="82" stroke="#64ffda" stroke-width="1.5" opacity="0.7"/>
+    <polygon points="372,78 380,82 372,86" fill="#64ffda" opacity="0.7"/>
+  </g>
+
+  <!-- Stage 4: Unity Catalog -->
+  <g transform="translate(382,55)">
+    <rect x="0" y="0" width="50" height="54" rx="5" fill="rgba(100,255,218,0.04)" stroke="rgba(100,255,218,0.25)" stroke-width="1"/>
+    <text x="25" y="18" fill="#64ffda" font-size="7" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.8">Unity</text>
+    <text x="25" y="29" fill="#64ffda" font-size="7" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.8">Catalog</text>
+    <!-- Catalog icon: grid -->
+    <g transform="translate(13,33)" opacity="0.5">
+      <rect x="0" y="0" width="7" height="7" rx="1" fill="rgba(100,255,218,0.4)" stroke="#64ffda" stroke-width="0.5"/>
+      <rect x="10" y="0" width="7" height="7" rx="1" fill="rgba(100,255,218,0.4)" stroke="#64ffda" stroke-width="0.5"/>
+      <rect x="0" y="10" width="7" height="7" rx="1" fill="rgba(100,255,218,0.4)" stroke="#64ffda" stroke-width="0.5"/>
+      <rect x="10" y="10" width="7" height="7" rx="1" fill="rgba(100,255,218,0.4)" stroke="#64ffda" stroke-width="0.5"/>
+    </g>
+  </g>
+
+  <!-- Databricks badge + metrics panel -->
+  <g transform="translate(18,130)">
+    <rect x="0" y="0" width="414" height="100" rx="5" fill="rgba(100,255,218,0.02)" stroke="rgba(100,255,218,0.08)" stroke-width="1"/>
+    <text x="14" y="18" fill="#e8e6f0" font-size="8" font-family="Inter,sans-serif" opacity="0.4" letter-spacing="0.8">PERFORMANCE METRICS — AZURE DATABRICKS</text>
+    <line x1="0" y1="25" x2="414" y2="25" stroke="rgba(100,255,218,0.06)" stroke-width="0.8"/>
+
+    <!-- Metric 1: Query time -->
+    <text x="14" y="42" fill="#e8e6f0" font-size="7.5" font-family="monospace" opacity="0.5">Query Time</text>
+    <rect x="14" y="46" width="360" height="6" rx="3" fill="rgba(100,255,218,0.08)"/>
+    <rect x="14" y="46" width="108" height="6" rx="3" fill="#E87500" opacity="0.6"/>
+    <text x="384" y="53" fill="#E87500" font-size="7" font-family="monospace" opacity="0.8">30%↓</text>
+
+    <!-- Metric 2: Throughput -->
+    <text x="14" y="65" fill="#e8e6f0" font-size="7.5" font-family="monospace" opacity="0.5">Throughput</text>
+    <rect x="14" y="69" width="360" height="6" rx="3" fill="rgba(100,255,218,0.08)"/>
+    <rect x="14" y="69" width="288" height="6" rx="3" fill="#64ffda" opacity="0.5"/>
+    <text x="384" y="76" fill="#64ffda" font-size="7" font-family="monospace" opacity="0.8">80%↑</text>
+
+    <!-- Metric 3: Shuffle -->
+    <text x="14" y="88" fill="#e8e6f0" font-size="7.5" font-family="monospace" opacity="0.5">Shuffle Reduction</text>
+    <rect x="14" y="92" width="360" height="6" rx="3" fill="rgba(100,255,218,0.08)"/>
+    <rect x="14" y="92" width="216" height="6" rx="3" fill="#7c4dff" opacity="0.5"/>
+    <text x="384" y="99" fill="#b39ddb" font-size="7" font-family="monospace" opacity="0.8">60%↓</text>
+  </g>
+
+  <!-- Tool badges -->
+  <g transform="translate(12,246)">
+    <rect x="0" y="0" width="54" height="18" rx="9" fill="rgba(232,117,0,0.1)" stroke="rgba(232,117,0,0.4)" stroke-width="0.8"/>
+    <text x="27" y="12.5" fill="#E87500" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">PySpark</text>
+
+    <rect x="60" y="0" width="82" height="18" rx="9" fill="rgba(232,117,0,0.1)" stroke="rgba(232,117,0,0.4)" stroke-width="0.8"/>
+    <text x="101" y="12.5" fill="#E87500" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Databricks</text>
+
+    <rect x="148" y="0" width="78" height="18" rx="9" fill="rgba(100,255,218,0.07)" stroke="rgba(100,255,218,0.3)" stroke-width="0.8"/>
+    <text x="187" y="12.5" fill="#64ffda" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Delta Lake</text>
+
+    <rect x="232" y="0" width="76" height="18" rx="9" fill="rgba(100,255,218,0.07)" stroke="rgba(100,255,218,0.3)" stroke-width="0.8"/>
+    <text x="270" y="12.5" fill="#64ffda" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Unity Catalog</text>
+
+    <rect x="314" y="0" width="50" height="18" rx="9" fill="rgba(232,117,0,0.07)" stroke="rgba(232,117,0,0.25)" stroke-width="0.8"/>
+    <text x="339" y="12.5" fill="#E87500" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Azure</text>
+  </g>
+
+  <!-- Volume label -->
+  <text x="18" y="245" fill="#E87500" font-size="7.5" font-family="monospace" opacity="0.45">~30GB daily batch processing</text>
+
+  <!-- Bottom accent -->
+  <rect x="0" y="277" width="440" height="1" fill="url(#sp-accent)" opacity="0.3"/>
+</svg>

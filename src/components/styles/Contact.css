@@ -1,0 +1,90 @@
+.contact-section {
+  margin: auto;
+  padding-bottom: 100px;
+  margin-top: 100px;
+}
+.contact-section h3 {
+  font-size: 60px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0 0 48px 0;
+  letter-spacing: -2px;
+  color: var(--textPrimary);
+}
+.contact-flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.contact-flex h4 {
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textMuted);
+}
+.contact-box {
+  display: flex;
+  flex-direction: column;
+}
+.contact-flex p {
+  margin-top: 6px;
+  margin-bottom: 24px;
+  color: var(--textPrimary);
+  font-size: 16px;
+  font-weight: 500;
+}
+a.contact-social {
+  font-size: 22px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--borderLight);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--textPrimary);
+}
+a.contact-social:hover {
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+}
+.contact-box h2 {
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0;
+  color: var(--textPrimary);
+  letter-spacing: -0.3px;
+  line-height: 1.5;
+}
+.contact-box h2 > span { color: var(--accentColor); }
+.contact-box h5 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--textMuted);
+}
+
+@media only screen and (max-width: 1600px) {
+  .contact-section h3 { font-size: 50px; }
+  .contact-box h2 { font-size: 18px; }
+  a.contact-social { font-size: 20px; }
+}
+@media only screen and (max-width: 1300px) {
+  .contact-section h3 { font-size: 40px; }
+  .contact-box h2 { font-size: 16px; }
+  a.contact-social { font-size: 18px; }
+  .contact-flex p { margin-top: 0; }
+}
+@media only screen and (max-width: 900px) {
+  .contact-flex { flex-direction: column; gap: 32px; }
+  .contact-flex p { margin-bottom: 0; }
+  .contact-section { margin-top: 50px; padding-bottom: 50px; }
+  .contact-container { width: calc(100% - 25px); }
+}

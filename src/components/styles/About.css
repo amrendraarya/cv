@@ -1,0 +1,272 @@
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  width: var(--cWidth);
+  margin: auto;
+  padding: 80px 0 60px;
+}
+
+.about-grid {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+/* ─── Left column wrapper ────────────────────────── */
+.about-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-shrink: 0;
+  width: 320px;
+}
+
+/* ─── Tech logo strip ────────────────────────────── */
+.about-logos-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.about-logo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background: var(--surfaceColor);
+  border: 1px solid var(--borderColor);
+  border-radius: 12px;
+  cursor: default;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.about-logo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.12);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+.about-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.about-logo-item span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--textMuted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ─── Metric cards ─────────────────────────────── */
+.about-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.about-metric-card {
+  background: var(--surfaceColor);
+  border: 1px solid var(--borderColor);
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* bottom accent bar on hover */
+.about-metric-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accentColor), var(--accentSecondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.about-metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(79, 70, 229, 0.14);
+}
+
+.about-metric-card:hover::after {
+  transform: scaleX(1);
+}
+
+.about-metric-val {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.about-metric-num {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--accentColor);
+  line-height: 1;
+  font-family: "Inter", sans-serif;
+  letter-spacing: -2px;
+}
+
+.about-metric-suf {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accentColor);
+  opacity: 0.6;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.about-metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--textPrimary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.about-metric-sub {
+  font-size: 10px;
+  color: var(--textMuted);
+  margin: 3px 0 0;
+  font-weight: 400;
+}
+
+/* ─── Text side ────────────────────────────────── */
+.about-me {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-me h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+  font-weight: 500;
+  color: var(--accentColor);
+  margin: 0 0 18px;
+}
+
+.about-me p.para {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.3px;
+  color: var(--textPrimary);
+  margin: 0 0 28px;
+}
+
+/* ─── Skill bars ───────────────────────────────── */
+.about-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.about-skill-row { display: flex; flex-direction: column; gap: 4px; }
+
+.about-skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.about-skill-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--textPrimary);
+  letter-spacing: 0.2px;
+}
+
+.about-skill-pct {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accentColor);
+  opacity: 0.7;
+}
+
+.about-skill-track {
+  width: 100%;
+  height: 4px;
+  background: var(--borderColor);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.about-skill-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accentColor), var(--accentSecondary));
+  width: 0;
+}
+
+/* ─── Tech stack chips ─────────────────────────── */
+.about-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-tech-chip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1px solid var(--borderColor);
+  border-radius: 30px;
+  color: var(--textMuted);
+  background: var(--surfaceLight);
+  transition: all 0.25s ease;
+  letter-spacing: 0.2px;
+  cursor: default;
+}
+
+.about-tech-chip:hover {
+  background: rgba(79, 70, 229, 0.08);
+  border-color: rgba(79, 70, 229, 0.3);
+  color: var(--accentColor);
+  transform: translateY(-1px);
+}
+
+/* ─── Responsive ───────────────────────────────── */
+@media only screen and (max-width: 1024px) {
+  .about-section { padding: 60px 0; }
+  .about-grid    { flex-direction: column-reverse; gap: 40px; }
+  .about-left-col { width: 100%; max-width: 480px; }
+  .about-logos-strip { grid-template-columns: repeat(6, 1fr); }
+  .about-me p.para { font-size: 1.2rem; }
+}
+
+@media only screen and (min-width: 1025px) {
+  .about-section { height: var(--vh); padding: 0; }
+  .about-me p.para { font-size: 1.45vw; line-height: 1.55; }
+}
+
+@media only screen and (min-width: 1950px) {
+  .about-me p.para { font-size: 1.5rem; }
+  .about-left-col { width: 380px; }
+}
+
+@media only screen and (max-width: 500px) {
+  .about-metric-num { font-size: 34px; }
+  .about-metric-suf { font-size: 18px; }
+  .about-left-col   { width: 100%; }
+  .about-logos-strip { grid-template-columns: repeat(3, 1fr); }
+}

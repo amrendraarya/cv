@@ -1,0 +1,153 @@
+<svg width="440" height="280" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ev-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080a10"/>
+      <stop offset="100%" stop-color="#0a0e18"/>
+    </linearGradient>
+    <linearGradient id="ev-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0078D4"/>
+      <stop offset="100%" stop-color="#64ffda"/>
+    </linearGradient>
+    <filter id="ev-glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="440" height="280" fill="url(#ev-bg)"/>
+
+  <!-- Grid -->
+  <g opacity="0.04" stroke="#0078D4" stroke-width="0.5">
+    <line x1="0" y1="56" x2="440" y2="56"/>
+    <line x1="0" y1="112" x2="440" y2="112"/>
+    <line x1="0" y1="168" x2="440" y2="168"/>
+    <line x1="0" y1="224" x2="440" y2="224"/>
+    <line x1="88" y1="0" x2="88" y2="280"/>
+    <line x1="176" y1="0" x2="176" y2="280"/>
+    <line x1="264" y1="0" x2="264" y2="280"/>
+    <line x1="352" y1="0" x2="352" y2="280"/>
+  </g>
+
+  <!-- Top accent -->
+  <rect x="0" y="0" width="440" height="2" fill="url(#ev-accent)" opacity="0.85"/>
+
+  <!-- Title -->
+  <rect x="20" y="14" width="204" height="18" rx="3" fill="rgba(0,120,212,0.06)" stroke="rgba(0,120,212,0.25)" stroke-width="0.8"/>
+  <text x="28" y="26.5" fill="#4fc3f7" font-size="9" font-family="Inter,monospace" opacity="0.85" letter-spacing="0.5">EVENT-DRIVEN INGESTION ENGINE</text>
+
+  <!-- Azure cloud label -->
+  <text x="420" y="27" fill="#0078D4" font-size="8" font-family="Inter,sans-serif" text-anchor="end" opacity="0.6">Azure</text>
+
+  <!-- MAIN ARCHITECTURE DIAGRAM -->
+  <!-- Row 1: Event sources -->
+  <g transform="translate(18,50)">
+    <!-- Source 1: Blob Storage trigger -->
+    <rect x="0" y="0" width="60" height="42" rx="4" fill="rgba(0,120,212,0.08)" stroke="rgba(0,120,212,0.35)" stroke-width="1"/>
+    <text x="30" y="14" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">Blob</text>
+    <text x="30" y="24" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">Storage</text>
+    <!-- Cloud icon simplified -->
+    <path d="M16,34 Q16,30 20,30 Q21,27 25,27 Q29,26 31,30 Q34,30 34,34 Z" fill="rgba(0,120,212,0.4)" stroke="#4fc3f7" stroke-width="0.6"/>
+  </g>
+  <g transform="translate(18,104)">
+    <!-- Source 2: HTTP trigger -->
+    <rect x="0" y="0" width="60" height="42" rx="4" fill="rgba(0,120,212,0.08)" stroke="rgba(0,120,212,0.35)" stroke-width="1"/>
+    <text x="30" y="14" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">HTTP</text>
+    <text x="30" y="24" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">Trigger</text>
+    <text x="30" y="36" fill="#4fc3f7" font-size="11" font-family="sans-serif" text-anchor="middle" opacity="0.5">⟨/⟩</text>
+  </g>
+  <g transform="translate(18,158)">
+    <!-- Source 3: Queue message -->
+    <rect x="0" y="0" width="60" height="42" rx="4" fill="rgba(0,120,212,0.08)" stroke="rgba(0,120,212,0.35)" stroke-width="1"/>
+    <text x="30" y="14" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">Queue</text>
+    <text x="30" y="24" fill="#4fc3f7" font-size="6.5" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.85">Trigger</text>
+    <rect x="10" y="31" width="40" height="8" rx="2" fill="rgba(0,120,212,0.25)" stroke="#4fc3f7" stroke-width="0.5"/>
+    <text x="30" y="38" fill="#4fc3f7" font-size="6" font-family="monospace" text-anchor="middle" opacity="0.7">MSG</text>
+  </g>
+
+  <!-- Arrow fan → ADF -->
+  <g stroke="#0078D4" stroke-width="1" opacity="0.55" filter="url(#ev-glow)">
+    <line x1="80" y1="71" x2="132" y2="118"/>
+    <line x1="80" y1="125" x2="132" y2="124"/>
+    <line x1="80" y1="179" x2="132" y2="130"/>
+  </g>
+
+  <!-- ADF node (center stage) -->
+  <g transform="translate(132,88)">
+    <rect x="0" y="0" width="90" height="80" rx="6" fill="rgba(0,120,212,0.12)" stroke="#0078D4" stroke-width="1.5"/>
+    <text x="45" y="20" fill="#4fc3f7" font-size="9" font-family="Inter,sans-serif" text-anchor="middle" font-weight="700" opacity="0.95">ADF</text>
+    <line x1="8" y1="26" x2="82" y2="26" stroke="rgba(0,120,212,0.25)" stroke-width="0.8"/>
+    <!-- Pipeline icon: gears/arrows -->
+    <g transform="translate(14,34)" opacity="0.7">
+      <rect x="0" y="0" width="18" height="10" rx="2" fill="rgba(0,120,212,0.3)" stroke="#4fc3f7" stroke-width="0.7"/>
+      <line x1="20" y1="5" x2="30" y2="5" stroke="#4fc3f7" stroke-width="0.8"/>
+      <polygon points="30,2 36,5 30,8" fill="#4fc3f7"/>
+      <rect x="38" y="0" width="18" height="10" rx="2" fill="rgba(0,120,212,0.3)" stroke="#4fc3f7" stroke-width="0.7"/>
+      <line x1="20" y1="22" x2="30" y2="22" stroke="#4fc3f7" stroke-width="0.8"/>
+      <polygon points="30,19 36,22 30,25" fill="#4fc3f7"/>
+      <rect x="0" y="17" width="18" height="10" rx="2" fill="rgba(100,255,218,0.2)" stroke="#64ffda" stroke-width="0.7"/>
+      <rect x="38" y="17" width="18" height="10" rx="2" fill="rgba(100,255,218,0.2)" stroke="#64ffda" stroke-width="0.7"/>
+    </g>
+    <text x="45" y="75" fill="#64ffda" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.6">Orchestrated</text>
+  </g>
+
+  <!-- Arrow ADF → Azure Functions -->
+  <g filter="url(#ev-glow)">
+    <line x1="224" y1="128" x2="260" y2="128" stroke="#64ffda" stroke-width="1.5" opacity="0.65"/>
+    <polygon points="260,124 268,128 260,132" fill="#64ffda" opacity="0.65"/>
+  </g>
+
+  <!-- Azure Functions -->
+  <g transform="translate(270,94)">
+    <rect x="0" y="0" width="76" height="68" rx="5" fill="rgba(100,255,218,0.06)" stroke="rgba(100,255,218,0.3)" stroke-width="1"/>
+    <text x="38" y="18" fill="#64ffda" font-size="7.5" font-family="Inter,sans-serif" text-anchor="middle" font-weight="600" opacity="0.9">Azure</text>
+    <text x="38" y="29" fill="#64ffda" font-size="7.5" font-family="Inter,sans-serif" text-anchor="middle" font-weight="600" opacity="0.9">Functions</text>
+    <!-- Lightning -->
+    <path d="M35,36 L30,50 L37,50 L33,64 L48,46 L41,46 Z" fill="#64ffda" opacity="0.55"/>
+  </g>
+
+  <!-- Arrow Functions → ADLS -->
+  <g filter="url(#ev-glow)">
+    <line x1="348" y1="128" x2="378" y2="128" stroke="#64ffda" stroke-width="1.5" opacity="0.65"/>
+    <polygon points="378,124 386,128 378,132" fill="#64ffda" opacity="0.65"/>
+  </g>
+
+  <!-- ADLS Gen2 -->
+  <g transform="translate(386,104)">
+    <rect x="0" y="0" width="48" height="48" rx="5" fill="rgba(100,255,218,0.05)" stroke="rgba(100,255,218,0.25)" stroke-width="1"/>
+    <text x="24" y="15" fill="#64ffda" font-size="7" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.8">ADLS</text>
+    <text x="24" y="25" fill="#64ffda" font-size="7" font-family="Inter,sans-serif" text-anchor="middle" opacity="0.8">Gen2</text>
+    <!-- Cylinder/storage icon -->
+    <ellipse cx="24" cy="32" rx="12" ry="5" fill="rgba(100,255,218,0.2)" stroke="#64ffda" stroke-width="0.7" opacity="0.6"/>
+    <line x1="12" y1="32" x2="12" y2="45" stroke="rgba(100,255,218,0.4)" stroke-width="0.7"/>
+    <line x1="36" y1="32" x2="36" y2="45" stroke="rgba(100,255,218,0.4)" stroke-width="0.7"/>
+    <ellipse cx="24" cy="45" rx="12" ry="5" fill="rgba(100,255,218,0.1)" stroke="#64ffda" stroke-width="0.7" opacity="0.4"/>
+  </g>
+
+  <!-- Event log panel -->
+  <g transform="translate(18,214)">
+    <rect x="0" y="0" width="414" height="50" rx="5" fill="rgba(0,120,212,0.03)" stroke="rgba(0,120,212,0.12)" stroke-width="0.8"/>
+    <text x="12" y="16" fill="#4fc3f7" font-size="7.5" font-family="monospace" opacity="0.5">EVENT LOG</text>
+    <text x="12" y="28" fill="#64ffda" font-size="7" font-family="monospace" opacity="0.55">✓ 2026-05-23 14:32:01  [ADF] Pipeline run: SUCCESS  (1.2M rows)</text>
+    <text x="12" y="38" fill="#e8e6f0" font-size="7" font-family="monospace" opacity="0.35">✓ 2026-05-23 14:31:55  [FUNC] Blob trigger fired → transform started</text>
+    <text x="12" y="48" fill="#e8e6f0" font-size="7" font-family="monospace" opacity="0.25">✓ 2026-05-23 14:31:50  [ADLS] Partition written: raw/2026/05/23/</text>
+  </g>
+
+  <!-- Tool badges -->
+  <g transform="translate(12,270)">
+    <rect x="0" y="0" width="40" height="16" rx="8" fill="rgba(0,120,212,0.1)" stroke="rgba(0,120,212,0.4)" stroke-width="0.8"/>
+    <text x="20" y="11" fill="#4fc3f7" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">ADF</text>
+
+    <rect x="46" y="0" width="92" height="16" rx="8" fill="rgba(0,120,212,0.1)" stroke="rgba(0,120,212,0.4)" stroke-width="0.8"/>
+    <text x="92" y="11" fill="#4fc3f7" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Azure Functions</text>
+
+    <rect x="144" y="0" width="72" height="16" rx="8" fill="rgba(100,255,218,0.07)" stroke="rgba(100,255,218,0.3)" stroke-width="0.8"/>
+    <text x="180" y="11" fill="#64ffda" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">ADLS Gen2</text>
+
+    <rect x="222" y="0" width="104" height="16" rx="8" fill="rgba(0,120,212,0.07)" stroke="rgba(0,120,212,0.25)" stroke-width="0.8"/>
+    <text x="274" y="11" fill="#4fc3f7" font-size="8" font-family="Inter,sans-serif" text-anchor="middle" font-weight="500">Storage Triggers</text>
+  </g>
+
+  <!-- Bottom accent -->
+  <rect x="0" y="277" width="440" height="1" fill="url(#ev-accent)" opacity="0.3"/>
+</svg>
